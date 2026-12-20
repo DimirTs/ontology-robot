@@ -1,0 +1,1133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:rg="http://robot-game.org/ontology#"
+>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_DefaultMove">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Движение по маршруту</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</rg:priority>
+    <rg:description xml:lang="ru">Ситуация спокойная — продолжить движение.</rg:description>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Obstacle"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Item"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Move"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ПолезныйПредмет</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">находитсяВ</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowEnergy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Низкая энергия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:priority>
+    <rg:description xml:lang="ru">Энергия 15–30 — восполнить запас.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Recharge"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Retreat_NoShooting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Отступить без навыка стрельбы</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</rg:priority>
+    <rg:description xml:lang="ru">Противник, оружие есть, но нет навыка стрельбы — отступить.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#energy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">запасЭнергии</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Trap_NoPerception">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обход ловушки без восприятия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</rg:priority>
+    <rg:description xml:lang="ru">Ловушка, но нет навыка восприятия — обойти.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle_Trap"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Perception"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Avoid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Shield_Enemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Использовать щит перед боем</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:priority>
+    <rg:description xml:lang="ru">Противник, есть щит, оружие и навык стрельбы — активировать щит.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Item_Shield"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_UseShield"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Avoid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Обход</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Обойти препятствие</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_OpenDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Открыть дверь</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Открыть дверь ключом</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon_Railgun">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Weapon"/>
+    <rdfs:label xml:lang="ru">Рельсотрон</rdfs:label>
+    <rg:damage rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</rg:damage>
+    <rg:range rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:range>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon_Sniper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Weapon"/>
+    <rdfs:label xml:lang="ru">Снайперская винтовка</rdfs:label>
+    <rg:damage rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:damage>
+    <rg:range rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:range>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#damage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">урон</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Obstacle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит препятствие</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Enemy_Attack_GoodHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Атака при хорошем здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</rg:priority>
+    <rg:description xml:lang="ru">Противник, хорошее здоровье, оружие и навык стрельбы — атаковать.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_GoodHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Attack"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_CriticalEnergy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Критическая энергия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:priority>
+    <rg:description xml:lang="ru">Энергия ниже 15 — срочно восполнить запас.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Recharge"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Robot_Gamma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:label xml:lang="ru">Робот_Гамма</rdfs:label>
+    <rg:health rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:health>
+    <rg:energy rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">95</rg:energy>
+    <rg:hasWeapon rdf:resource="http://robot-game.org/ontology#Weapon_Railgun"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Shooting"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Hacking"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Robot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Робот</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Door_NoKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обход двери без ключа</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</rg:priority>
+    <rg:description xml:lang="ru">Дверь, но нет ключа — обойти.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle_Door"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Item_Key"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Avoid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Scout">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Разведчик</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon_Plasma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Weapon"/>
+    <rdfs:label xml:lang="ru">Плазменная пушка</rdfs:label>
+    <rg:damage rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</rg:damage>
+    <rg:range rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</rg:range>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="ru">Онтология поведения робота в компьютерной игре (вариант 11)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#xp">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">опыт</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Shooting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Стрельба</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Turret_NoHack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обход турели без взлома</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">83</rg:priority>
+    <rg:description xml:lang="ru">Турель, но нет навыка взлома — обойти.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy_Turret"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Hacking"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Avoid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_HighThreat_Retreat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Отступить перед очень опасным противником</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</rg:priority>
+    <rg:description xml:lang="ru">Очень опасный противник — отступить, если нет способа справиться.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_Shield">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит щит</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Наблюдение</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Enemy_Heavy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Тяжёлый робот</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_MediumEnemy_Attack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Атака противника средней угрозы</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</rg:priority>
+    <rg:description xml:lang="ru">Противник средней угрозы, хорошее здоровье, оружие и навык стрельбы — атаковать.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_MediumThreatEnemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_GoodHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Attack"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_CriticalHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Критическое здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:priority>
+    <rg:description xml:lang="ru">Здоровье ниже 20 — немедленно отступить.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_Key">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит ключ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#range">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">дальность</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#BehaviorRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ПравилоПоведения</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_HighThreat_Snipe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Снайперский выстрел по опасному противнику</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85</rg:priority>
+    <rg:description xml:lang="ru">Опасный противник, дальнобойное оружие, навык стрельбы и хорошее здоровье — стрелять с дистанции.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasLongRangeWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_GoodHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Snipe"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Trap_Perception">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обезвредить ловушку</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</rg:priority>
+    <rg:description xml:lang="ru">Ловушка и навык восприятия — обезвредить.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle_Trap"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Perception"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Disarm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Repair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Ремонт</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Выполнить ремонт корпуса</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Piloting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Пилотирование</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Obstacle_Lava">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Лава</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#contains">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">содержит</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_Crystal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит энергокристалл</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Disarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Обезвреживание</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Обезвредить ловушку</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Action">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Действие</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obstacle_Door">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Obstacle"/>
+    <rdfs:label xml:lang="ru">Дверь</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Obstacle_Door">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Дверь</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Demolition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Подрыв</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon_Shotgun">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Weapon"/>
+    <rdfs:label xml:lang="ru">Дробовик</rdfs:label>
+    <rg:damage rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</rg:damage>
+    <rg:range rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</rg:range>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_Medkit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Аптечка</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Item_Pickup">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Подбор предмета</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</rg:priority>
+    <rg:description xml:lang="ru">Предмет рядом и нет угроз — подобрать.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Item"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Pickup"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_WeakEnemy_Attack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Атака слабого противника</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</rg:priority>
+    <rg:description xml:lang="ru">Слабый противник, хорошее здоровье, оружие и навык стрельбы — атаковать.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_WeakEnemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_GoodHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowEnergy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Attack"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowHealth_Repair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Ремонт при низком здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85</rg:priority>
+    <rg:description xml:lang="ru">Здоровье 20–40 и есть навык ремонта — выполнить ремонт.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Repair"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Repair"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Tactics">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Тактика</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Навык</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Robot_Beta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:label xml:lang="ru">Робот_Бета</rdfs:label>
+    <rg:health rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</rg:health>
+    <rg:energy rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</rg:energy>
+    <rg:hasWeapon rdf:resource="http://robot-game.org/ontology#Weapon_Shotgun"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Stealth"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Repair"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Obstacle_Avoid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обход препятствия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</rg:priority>
+    <rg:description xml:lang="ru">На пути препятствие и нет угроз — обойти.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Avoid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Heal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Лечение</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Использовать аптечку</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Fly_Over_Obstacle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Перелететь препятствие</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</rg:priority>
+    <rg:description xml:lang="ru">Препятствие и навык пилотирования — перелететь через него.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Piloting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Obstacle_Door"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Move"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_CriticalEnergy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Критическая энергия</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Obstacle_Wall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Стена</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Level_Lab">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+    <rdfs:label xml:lang="ru">Уровень Лаборатория</rdfs:label>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Turret"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Sniper"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Heavy"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Item_Crystal"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Obstacle_Door"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Obstacle_Trap"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowEnergy_Crystal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Подобрать энергокристалл</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:priority>
+    <rg:description xml:lang="ru">Энергия 15–30 и рядом энергокристалл — подобрать его.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowEnergy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Item_Crystal"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Pickup"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Heal_Medicine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Лечение медицинским навыком</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">95</rg:priority>
+    <rg:description xml:lang="ru">Низкое здоровье и есть навык медицины — использовать его.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Medicine"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Heal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Turret_Hack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Взлом турели</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</rg:priority>
+    <rg:description xml:lang="ru">Турель и есть навык взлома — отключить через панель.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy_Turret"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Hacking"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Hack"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_MediumThreatEnemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Противник средней угрозы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#priority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">приоритет</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Sniper_Flank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Обход снайпера с фланга</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</rg:priority>
+    <rg:description xml:lang="ru">Снайпер, навык стелса и хорошее здоровье — обойти с фланга.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy_Sniper"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Stealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_GoodHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Flank"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">описание</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Hacking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Взлом</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Shooting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Стрельба</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_Key">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Ключ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_Ammo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Боеприпасы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Turret">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Турель Альфа</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Perception">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Восприятие</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Heavy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Тяжёлый робот</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Stealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Стелс</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_CriticalHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Критическое здоровье</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#GameEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ИгроваяСущность</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Snipe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Снайперский выстрел</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Снайперский выстрел с дистанции</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Sniper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Снайпер</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_RepairKit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Ремкомплект</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon_Blade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Weapon"/>
+    <rdfs:label xml:lang="ru">Плазменный клинок</rdfs:label>
+    <rg:damage rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</rg:damage>
+    <rg:range rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</rg:range>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obstacle_Trap">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Obstacle"/>
+    <rdfs:label xml:lang="ru">Ловушка</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#GameObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ИгровойОбъект</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_RepairKit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит ремкомплект</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Recharge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Зарядка</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Восстановить энергию</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#leadsToAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">ведётК</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#TacticalDecision"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Action"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obstacle_Lava">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Obstacle"/>
+    <rdfs:label xml:lang="ru">Лава</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowHealth_Move">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Продолжить путь при низком здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</rg:priority>
+    <rg:description xml:lang="ru">Низкое здоровье, но нет других вариантов — продолжить движение в поисках помощи.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Move"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#GameEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ИгровоеСобытие</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_MediumHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Среднее здоровье</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Repair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Ремонт</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Enemy_Attack_MediumHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Осторожная атака при среднем здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</rg:priority>
+    <rg:description xml:lang="ru">Противник, среднее здоровье, оружие и навык стрельбы — атаковать осторожно.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_MediumHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Shooting"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Attack"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Tactics_Avoid_Strong">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Тактический обход опасного противника</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</rg:priority>
+    <rg:description xml:lang="ru">Очень опасный противник и есть навык тактики — обойти его, не вступая в бой.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Tactics"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Avoid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#threatLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">уровеньУгрозы</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Repair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Ремонт</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Level_Forest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+    <rdfs:label xml:lang="ru">Уровень Лес</rdfs:label>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Drone"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Scout"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Item_Medkit"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Obstacle_Wall"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obstacle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Препятствие</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Hacking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Взлом</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#requires">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">требует</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Observation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_HighThreat_NoLongRange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Отступить от опасного противника без дальнобойного оружия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:priority>
+    <rg:description xml:lang="ru">Уровень угрозы 8+ и нет дальнобойного оружия — избегать прямого боя.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HighThreatEnemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HasLongRangeWeapon"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Heavy_Demolish">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Подрыв тяжёлого робота</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</rg:priority>
+    <rg:description xml:lang="ru">Тяжёлый робот и есть навык подрыва — подорвать.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy_Heavy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_HasSkill_Demolition"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Demolish"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Level_Lava">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+    <rdfs:label xml:lang="ru">Уровень Лава</rdfs:label>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Turret"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Enemy_Swarm"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Item_Crystal"/>
+    <rg:contains rdf:resource="http://robot-game.org/ontology#Obstacle_Lava"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Door_Key">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Открыть дверь ключом</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</rg:priority>
+    <rg:description xml:lang="ru">Дверь и есть ключ — открыть дверь.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Obstacle_Door"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Item_Key"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_OpenDoor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Attack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Атака</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Атаковать противника</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Move">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Движение</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Продолжить движение по маршруту</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Flank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Обход с фланга</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Обойти противника с фланга</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowHealth_Enemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Отступить перед врагом при низком здоровье</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</rg:priority>
+    <rg:description xml:lang="ru">Видит противника и здоровье 20–40 — не вступать в бой.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#hasWeapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеетОружие</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Weapon"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Enemy_Sniper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Снайпер</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Pickup">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Подбор</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Подобрать предмет</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Demolition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Подрыв</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#health">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">здоровье</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Robot_AAA">
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:label xml:lang="ru">ААА</rdfs:label>
+    <rg:health rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:health>
+    <rg:energy rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rg:energy>
+    <rg:hasWeapon rdf:resource="http://robot-game.org/ontology#Weapon_Shotgun"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Hacking"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Demolition"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Repair"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Shooting"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Tactics"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Retreat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Отступление</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Отступить в безопасную зону</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Piloting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Пилотирование</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#actionTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">названиеДействия</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Stealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Стелс</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_Ammo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит боеприпасы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит предмет</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Enemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит противника</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Hack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Взлом</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Отключить турель через панель</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_Retreat_NoWeapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Отступить без оружия</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</rg:priority>
+    <rg:description xml:lang="ru">Противник, но нет оружия — отступить.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Enemy"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_HasWeapon"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalEnergy"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Retreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Obstacle_Trap">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Ловушка</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_LowEnergy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Низкая энергия</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_GoodHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Хорошее здоровье</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#forbids">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">запрещает</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Observation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_LowHealth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Низкое здоровье</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Boss">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Босс</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasLongRangeWeapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Дальнобойное оружие</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Medicine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Медицина</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Weapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Оружие</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#eventDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">датаСобытия</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Swarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Рой дронов</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Enemy_Turret">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Турель</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy_Drone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Enemy"/>
+    <rdfs:label xml:lang="ru">Красный дрон</rdfs:label>
+    <rg:threatLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</rg:threatLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#recommendsAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">рекомендует</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Action"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_WeakEnemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Слабый противник</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_UseShield">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Защита</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Активировать щит</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Rule_LowHealth_Medkit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#BehaviorRule"/>
+    <rdfs:label xml:lang="ru">Правило: Лечение аптечкой</rdfs:label>
+    <rg:priority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">95</rg:priority>
+    <rg:description xml:lang="ru">Здоровье 20–40 и рядом аптечка — использовать аптечку.</rg:description>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_LowHealth"/>
+    <rg:requires rdf:resource="http://robot-game.org/ontology#Obs_Item_Medkit"/>
+    <rg:forbids rdf:resource="http://robot-game.org/ontology#Obs_CriticalHealth"/>
+    <rg:recommendsAction rdf:resource="http://robot-game.org/ontology#Act_Heal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obstacle_Wall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Obstacle"/>
+    <rdfs:label xml:lang="ru">Стена</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Robot_Alpha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:label xml:lang="ru">Робот_Альфа</rdfs:label>
+    <rg:health rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85</rg:health>
+    <rg:energy rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</rg:energy>
+    <rg:hasWeapon rdf:resource="http://robot-game.org/ontology#Weapon_Plasma"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Shooting"/>
+    <rg:hasSkill rdf:resource="http://robot-game.org/ontology#Skill_Tactics"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_Shield">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Щит</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#participant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">участникСобытия</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#GameEvent"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Robot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#hasSkill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">обладаетНавыком</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#Robot"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Skill"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Skill_Medicine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Skill"/>
+    <rdfs:label xml:lang="ru">Медицина</rdfs:label>
+    <rg:skillLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rg:skillLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#requiresSkill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">требуетНавык</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#TacticalDecision"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#Skill"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Tactics">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Тактика</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Act_Demolish">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Action"/>
+    <rdfs:label xml:lang="ru">Подрыв</rdfs:label>
+    <rg:actionTitle xml:lang="ru">Подорвать тяжёлую цель</rg:actionTitle>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Enemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Противник</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HighThreatEnemy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Очень опасный противник</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#skillLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">уровеньНавыка</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasWeapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Есть оружие</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasHighDamageWeapon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Мощное оружие</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_Item_Medkit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Видит аптечку</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#happenedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">произошлоВ</rdfs:label>
+    <rdfs:domain rdf:resource="http://robot-game.org/ontology#GameEvent"/>
+    <rdfs:range rdf:resource="http://robot-game.org/ontology#GameEnvironment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Item_Crystal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Item"/>
+    <rdfs:label xml:lang="ru">Энергокристалл</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#TacticalDecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ТактическоеРешение</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#GameEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">ИгроваяСреда</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://robot-game.org/ontology#GameEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://robot-game.org/ontology#Obs_HasSkill_Perception">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://robot-game.org/ontology#Observation"/>
+    <rdfs:label xml:lang="ru">Навык: Восприятие</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

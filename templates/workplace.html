@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Управление поведением робота{% endblock %}
+{% block content %}
+<h1>🧠 Управление поведением робота</h1>
+<p>Выберите робота или создайте нового, опишите ситуацию — онтология выдаст рекомендацию.</p>
+
+{% if message %}
+<div class="card" style="border-left: 4px solid #27ae60; background: #eafaf1;">
+    {{ message }}
+</div>
+{% endif %}
+
+<!-- ШАГ 1. РОБОТ -->
+<div class="card">
+    <h2>Шаг 1. Робот</h2>
+    <p style="margin-top: 4px; color: #555;">Нажмите на робота, чтобы загрузить его характеристики:</p>
+
+    <div class="robot-grid">
+        {% for r in robots %}
+            <form method="POST" style="margin: 0;">
+                <input type="hidden" name="action" value="select_robot">
+                <input type="hidden" name="robot_local" value="{{ r.local }}">
+                <button type="submit"
+                        class="robot-card {% if selected and selected.local == r.local %}selected{% endif %}">
+                    <b>{{ r.label }}</b><br>
+                    <small>HP {{ r.health }} · EN {{ r.energy }}</small><br>
+                    <small>{% for s in r.skills %}{{ s.name }}{% if not loop.last %}, {% endif %}{% else %}без навыков{% endfor %}</small>
+                </button>
+            </form>
+        {% endfor %}
+    </div>
+
+    <details {% if not selected %}open{% endif %} style="margin-top: 16px;">
+        <summary style="cursor: pointer; color: #1a4e8a; font-weight: 500;">
+            ➕ Создать нового робота
+        </summary>
+        <form method="POST" style="margin-top: 12px; padding: 14px; background: #f5f8ff; border-radius: 8px;">
+            <input type="hidden" name="action" value="create_robot">
+
+            <label>Имя робота:</label>
+            <input type="text" name="name" required
+                   placeholder="Например: Робот-Дельта" style="width: 100%;">
+
+            <div class="row" style="margin-top: 12px;">
+                <div style="flex: 1;">
+                    <label>Здоровье (0–100):</label><br>
+                    <input type="number" name="health" min="0" max="100" value="100"
+                           style="width: 100%;">
+                </div>
+                <div style="flex: 1;">
+                    <label>Энергия (0–100):</label><br>
+                    <input type="number" name="energy" min="0" max="100" value="100"
+                           style="width: 100%;">
+                </div>
+            </div>
+
+            <label style="display: block; margin-top: 12px;">Оружие:</label>
+            <select name="weapon" style="width: 100%;">
+                <option value="">— без оружия —</option>
+                {% for w in all_weapons %}
+                    <option value="{{ w.uri }}">{{ w.name }} (урон {{ w.damage }}, дальность {{ w.range }})</option>
+                {% endfor %}
+            </select>
+
+            <label style="display: block; margin-top: 12px;">Навыки:</label>
+            {% for s in all_skills %}
+                <label style="margin-right: 14px;">
+                    <input type="checkbox" name="skill_{{ s.local }}" value="{{ s.uri }}">
+                    {{ s.name }}
+                </label>
+            {% endfor %}
+
+            <div style="margin-top: 14px;">
+                <button type="submit">Создать и загрузить</button>
+            </div>
+        </form>
+    </details>
+</div>
+
+<!-- ШАГ 2. СИТУАЦИЯ -->
+{% if selected %}
+<div class="card">
+    <h2>Шаг 2. Ситуация</h2>
+    <p style="margin-top: 4px; color: #555;">
+        Данные загружены из робота <b>{{ selected.label }}</b>.
+        Вы можете изменить их перед анализом.
+    </p>
+
+    <form method="POST">
+        <input type="hidden" name="action" value="analyze">
+        <input type="hidden" name="current_robot" value="{{ selected.local }}">
+
+        <div class="row">
+            <div style="flex: 1;">
+                <label>Здоровье:</label><br>
+                <input type="number" name="health" min="0" max="100"
+                       value="{{ prefill.health }}" style="width: 100%;">
+            </div>
+            <div style="flex: 1;">
+                <label>Энергия:</label><br>
+                <input type="number" name="energy" min="0" max="100"
+                       value="{{ prefill.energy }}" style="width: 100%;">
+            </div>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+            <div style="flex: 1;">
+                <label>Противник в зоне видимости:</label><br>
+                <select name="enemy" style="width: 100%;">
+                    <option value="">— нет —</option>
+                    {% for e in all_enemies %}
+                        <option value="{{ e.local }}"
+                                {% if prefill.enemy == e.local %}selected{% endif %}>
+                            {{ e.name }} (угроза {{ e.threat }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label>Предмет рядом:</label><br>
+                <select name="item" style="width: 100%;">
+                    <option value="">— нет —</option>
+                    {% for it in all_items %}
+                        <option value="{{ it.local }}"
+                                {% if prefill.item == it.local %}selected{% endif %}>
+                            {{ it.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+            <div style="flex: 1;">
+                <label>Препятствие на пути:</label><br>
+                <select name="obstacle" style="width: 100%;">
+                    <option value="">— нет —</option>
+                    {% for o in all_obstacles %}
+                        <option value="{{ o.local }}"
+                                {% if prefill.obstacle == o.local %}selected{% endif %}>
+                            {{ o.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label>Оружие:</label><br>
+                <select name="weapon" style="width: 100%;">
+                    <option value="">— без оружия —</option>
+                    {% for w in all_weapons %}
+                        <option value="{{ w.uri }}"
+                                {% if prefill.weapon_uri == w.uri %}selected{% endif %}>
+                            {{ w.name }} (урон {{ w.damage }}, дальность {{ w.range }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <label style="display: block; margin-top: 12px;">Навыки:</label>
+        {% for s in all_skills %}
+            <label style="margin-right: 14px; margin-bottom: 4px; display: inline-block;">
+                <input type="checkbox" name="skill_{{ s.local }}"
+                       value="{{ s.uri }}"
+                       {% if s.uri in prefill.skill_uris %}checked{% endif %}>
+                {{ s.name }}
+            </label>
+        {% endfor %}
+
+        <div style="margin-top: 16px;">
+            <button type="submit">Проанализировать ситуацию</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<!-- ШАГ 3. РЕЗУЛЬТАТ -->
+{% if result %}
+<div class="card" style="border-left: 4px solid #27ae60; background: #eafaf1;">
+    <h2 style="margin-top: 0;">Рекомендация</h2>
+    {% if result.top_recommendation %}
+        <p style="font-size: 22px; margin: 6px 0;">
+            <b>{{ result.top_recommendation.action }}</b>
+        </p>
+        <p style="color: #555; margin: 4px 0;">
+            Правило «{{ result.top_recommendation.rule }}»
+            (приоритет {{ result.top_recommendation.priority }}).
+        </p>
+    {% else %}
+        <p>Ни одно правило не сработало.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Как получена рекомендация</h2>
+
+    <h4>Активные наблюдения</h4>
+    {% if result.observations %}
+        <table>
+            <tr><th>Наблюдение</th><th>Почему оно активно</th></tr>
+            {% for name, reason in result.observations %}
+                <tr><td><b>{{ name }}</b></td><td>{{ reason }}</td></tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Активных наблюдений нет.</p>
+    {% endif %}
+
+    <h4>Сработавшие правила</h4>
+    {% if result.fired_rules %}
+        <table>
+            <tr>
+                <th>Правило</th>
+                <th>Приоритет</th>
+                <th>Условия (И)</th>
+                <th>Исключения (НЕ)</th>
+                <th>Рекомендует</th>
+            </tr>
+            {% for r in result.fired_rules %}
+                <tr>
+                    <td><b>{{ r.rule }}</b><br>
+                        <small style="color:#666;">{{ r.description }}</small></td>
+                    <td><span class="badge">{{ r.priority }}</span></td>
+                    <td style="font-size: 13px;">{{ r.required_labels | join(', ') or '—' }}</td>
+                    <td style="font-size: 13px; color: #888;">{{ r.forbidden_labels | join(', ') or '—' }}</td>
+                    <td><b>{{ r.actions | join(', ') }}</b></td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Ни одно правило не сработало.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

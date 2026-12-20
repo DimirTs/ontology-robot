@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}SPARQL-запросы{% endblock %}
+{% block content %}
+<h1>🔍 SPARQL-запросы к онтологии</h1>
+<p>Готовые запросы и поле для своего запроса. Основная работа —
+   на странице <a href="/">Консультант</a>.</p>
+
+<div class="card">
+    <h3>Готовые запросы</h3>
+    {% for title, q in predefined %}
+        <form method="POST" style="display:inline-block; margin: 4px 6px 4px 0;">
+            <input type="hidden" name="query_idx" value="{{ loop.index0 }}">
+            <button type="submit" style="padding: 8px 12px; font-size: 13px;
+                    background: {% if selected_idx == loop.index0 %}#1a73e8{% else %}#16213e{% endif %};">
+                {{ title }}
+            </button>
+        </form>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>Свой запрос</h3>
+    <form method="POST">
+        <textarea name="custom_query"
+                  placeholder="SELECT ?robot ?health WHERE { ?robot a rg:Robot ; rg:health ?health . }">{{ custom_q }}</textarea>
+        <div style="margin-top: 10px;">
+            <button type="submit">Выполнить</button>
+        </div>
+    </form>
+</div>
+
+{% if error %}<div class="card error">{{ error }}</div>{% endif %}
+
+{% if rows is not none %}
+    <div class="card">
+        <h3>Результат — {{ rows | length }} строк</h3>
+        {% if rows %}
+            <table>
+                <thead>
+                    <tr>
+                        {% for v in vars_list %}
+                            <th>{{ var_labels.get(v, v) }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Запрос не вернул строк.</p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

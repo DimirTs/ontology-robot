@@ -1,0 +1,208 @@
+PREFIX : <http://example.org/robot-game-ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# 1. Все роботы и их основные характеристики
+SELECT ?robot ?health ?energy WHERE {
+  ?robot rdf:type :Робот ; :здоровье ?health ; :запасЭнергии ?energy .
+}
+
+# 2. Все игровые события с датой и результатом
+SELECT ?event ?date ?result WHERE {
+  ?event rdf:type :ИгровоеСобытие ; :датаСобытия ?date ; :результатСобытия ?result .
+}
+
+# 3. События конкретного робота
+SELECT ?event ?description WHERE {
+  ?event :участникСобытия :Робот_Альфа ; :описание ?description .
+}
+
+# 4. События, связанные с боем
+SELECT ?event ?result WHERE {
+  ?event rdf:type :БоевойСобытие ; :результатСобытия ?result .
+}
+
+# 5. Противники с уровнем угрозы 6 и выше
+SELECT ?enemy ?threat WHERE {
+  ?enemy rdf:type :Противник ; :уровеньУгрозы ?threat .
+  FILTER(xsd:integer(?threat) >= 6)
+}
+
+# 6. Предметы с ценностью не ниже 50
+SELECT ?item ?value WHERE {
+  ?item rdf:type :ПолезныйПредмет ; :ценность ?value .
+  FILTER(xsd:integer(?value) >= 50)
+}
+
+# 7. Правила поведения и рекомендуемые действия
+SELECT ?rule ?description ?action WHERE {
+  ?rule rdf:type :ПравилоПоведения ; :описаниеПравила ?description ; :рекомендует ?action .
+}
+
+# 8. Содержимое каждого уровня
+SELECT ?level ?entity WHERE {
+  ?level rdf:type :ИгроваяСреда ; :содержит ?entity .
+}
+
+# 9. Завершённые события с полученным опытом
+SELECT ?event ?xp WHERE {
+  ?event :завершено true ; :опыт ?xp .
+}
+
+# 10. Активные задания
+SELECT ?quest ?name WHERE {
+  ?quest rdf:type :Задание ; :название ?name ; :статус "активно" .
+}
+
+# 11. События, произошедшие в лаборатории
+SELECT ?event ?description WHERE {
+  ?event :происходитВ :Уровень_Лаборатория ; :описание ?description .
+}
+
+# 12. Роботы с критически низким здоровьем
+SELECT ?robot ?health WHERE {
+  ?robot rdf:type :Робот ; :здоровье ?health .
+  FILTER(xsd:integer(?health) < 40)
+}
+
+# 13. Наблюдения и правила, которые на них реагируют
+SELECT ?observation ?rule ?action WHERE {
+  ?rule :применяетсяПри ?observation ; :рекомендует ?action .
+}
+
+# 14. События по возрастанию даты
+SELECT ?event ?date WHERE {
+  ?event rdf:type :ИгровоеСобытие ; :датаСобытия ?date .
+} ORDER BY ?date
+
+# 15. Цели и контрольные точки
+SELECT ?goal ?name WHERE {
+  ?goal rdf:type :Цель ; :название ?name .
+}
+
+# 16. Всё оружие с параметрами
+SELECT ?weapon ?name ?damage ?range ?accuracy ?state WHERE {
+  ?weapon rdf:type :Оружие ; :название ?name ; :урон ?damage ;
+          :дальность ?range ; :точность ?accuracy .
+  OPTIONAL { ?weapon :имеетСостояниеОружия ?state . }
+} ORDER BY DESC(?damage)
+
+# 17. Роботы и их оружие с типом урона
+SELECT ?robot ?weapon ?weaponType ?damageType ?damage WHERE {
+  ?robot rdf:type :Робот ; :имеетОружие ?weapon .
+  ?weapon :имеетТипОружия ?weaponType ; :имеетТипУрона ?damageType ; :урон ?damage .
+}
+
+# 18. Топ-5 оружия по коэффициенту урона
+SELECT ?weapon ?name ?coef WHERE {
+  ?weapon rdf:type :Оружие ; :название ?name ; :коэффициентУрона ?coef .
+} ORDER BY DESC(xsd:decimal(?coef)) LIMIT 5
+
+# 19. Оружие с перегревом или пустым боезапасом
+SELECT ?weapon ?name ?state WHERE {
+  ?weapon rdf:type :Оружие ; :название ?name ; :имеетСостояниеОружия ?state .
+  FILTER(?state = :Оружие_Перегрев || ?state = :Оружие_Пусто)
+}
+
+# 20. Боеприпасы с текущим запасом ниже 20% от максимума
+SELECT ?ammo ?current ?max WHERE {
+  ?ammo rdf:type :Боеприпас ; :текущееЗначение ?current ; :максимальныйЗапас ?max .
+  FILTER(xsd:integer(?current) * 5 < xsd:integer(?max))
+}
+
+# 21. Роботы и их броня (по возрастанию защиты)
+SELECT ?robot ?armor ?protection ?weight WHERE {
+  ?robot rdf:type :Робот ; :имеетБроню ?armor .
+  ?armor :защита ?protection ; :вес ?weight .
+} ORDER BY xsd:integer(?protection)
+
+# 22. Роботы с их навыками и уровнем навыка
+SELECT ?robot ?skill ?skillLevel WHERE {
+  ?robot rdf:type :Робот ; :обладаетНавыком ?skill .
+  ?skill :уровеньНавыка ?skillLevel .
+} ORDER BY DESC(xsd:integer(?skillLevel))
+
+# 23. Роботы-снайперы (роль + оружие дальнего боя)
+SELECT ?robot ?weapon ?range WHERE {
+  ?robot :имеетРоль :Роль_Снайпер ; :имеетОружие ?weapon .
+  ?weapon :дальность ?range .
+  FILTER(xsd:integer(?range) >= 40)
+}
+
+# 24. Роли и сколько роботов на каждой роли (GROUP BY)
+SELECT ?role (COUNT(?robot) AS ?cnt) WHERE {
+  ?robot rdf:type :Робот ; :имеетРоль ?role .
+} GROUP BY ?role
+
+# 25. Тактические решения с их приоритетами и действиями
+SELECT ?decision ?name ?priority ?action WHERE {
+  ?decision rdf:type :ТактическоеРешение ;
+            :название ?name ; :приоритет ?priority ;
+            :решениеВедётК ?action .
+} ORDER BY DESC(xsd:integer(?priority))
+
+# 26. Наблюдения, для которых есть тактические решения
+SELECT ?observation ?decision WHERE {
+  ?decision rdf:type :ТактическоеРешение ; :решениеВызвано ?observation .
+}
+
+# 27. Тактические решения, требующие навыка (с указанием навыка)
+SELECT ?decision ?skill ?skillLevel WHERE {
+  ?decision rdf:type :ТактическоеРешение ; :связанСНавыком ?skill .
+  ?skill :уровеньНавыка ?skillLevel .
+}
+
+# 28. Зоны видимости и что в них видно
+SELECT ?zone ?radius ?seen WHERE {
+  ?zone rdf:type :ЗонаВидимости ; :радиусОбзора ?radius ; :видит ?seen .
+} ORDER BY xsd:integer(?radius)
+
+# 29. Все группы роботов с составом и целью
+SELECT ?group ?robot ?goal WHERE {
+  ?group rdf:type :ГруппаРоботов ; :содержитРобота ?robot .
+  OPTIONAL { ?group :имеетЦель ?goal . }
+}
+
+# 30. Роботы, которые сотрудничают друг с другом
+SELECT ?robot1 ?robot2 WHERE {
+  ?robot1 :сотрудничаетС ?robot2 .
+  FILTER(?robot1 != ?robot2)
+}
+
+# 31. Все журналы решений с записями
+SELECT ?journal ?robot ?decision WHERE {
+  ?journal rdf:type :ЖурналРешений ;
+           :журналРобота ?robot ; :записанВЖурнал ?decision .
+}
+
+# 32. Роботы с их рюкзаками и содержимым
+SELECT ?robot ?backpack ?item WHERE {
+  ?robot rdf:type :Робот .
+  ?backpack :рюкзакРобота ?robot ; :содержитПредмет ?item .
+}
+
+# 33. История боёв: робот vs противник с результатом
+SELECT ?battle ?robot ?enemy ?round ?success WHERE {
+  ?battle rdf:type :ИсторияБоя ; :участникБоя ?robot ;
+          :противникВБою ?enemy ; :номерРаунда ?round ; :успех ?success .
+} ORDER BY xsd:integer(?round)
+
+# 34. Уровни с их уровнем сложности (OPTIONAL)
+SELECT ?level ?name ?difficulty WHERE {
+  ?level rdf:type :ИгроваяСреда ; :имяУровня ?name .
+  OPTIONAL { ?level :имеетУровеньСложности ?difficulty . }
+}
+
+# 35. Сводка по роботам: число событий, суммарный опыт, средний урон оружия
+SELECT ?robot (COUNT(DISTINCT ?event) AS ?events)
+              (SUM(?xp) AS ?totalXP)
+              (AVG(?damage) AS ?avgDamage) WHERE {
+  ?robot rdf:type :Робот .
+  OPTIONAL {
+    ?event :участникСобытия ?robot ; :опыт ?xp .
+  }
+  OPTIONAL {
+    ?robot :имеетОружие ?weapon . ?weapon :урон ?damage .
+  }
+} GROUP BY ?robot
